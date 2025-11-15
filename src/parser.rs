@@ -5,7 +5,7 @@ lazy_static! {
     static ref TOKEN_RE: Regex = Regex::new(
         r"(?x)
         (?P<number>\d+(\.\d+)?) |
-        (?P<op>[+\-*/=]) |
+        (?P<op>[\+\-\*/=%\^]) |
         (?P<ident>[a-zA-Z_][a-zA-Z0-9_]*) |
         (?P<paren>[()])"
     ).unwrap();
@@ -16,8 +16,11 @@ pub enum Token {
     Number(f64),
     Ident(String),
     Op(char),
+    UnaryOp(char), 
+    Func(String),
     Paren(char),
 }
+
 
 pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
     let mut tokens = vec![];
@@ -34,5 +37,21 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
         }
     }
 
-    Ok(tokens)
+    let mut final_tokens = vec![];
+    let mut i = 0;
+    while i < tokens.len() {
+        if let Token::Ident(name) = &tokens[i] {
+            if i + 1 < tokens.len() {
+                if let Token::Paren('(') = tokens[i + 1] {
+                    final_tokens.push(Token::Func(name.clone()));
+                    i += 1;
+                    continue;
+                }
+            }
+        }
+        final_tokens.push(tokens[i].clone());
+        i += 1;
+    }
+
+    Ok(final_tokens)
 }

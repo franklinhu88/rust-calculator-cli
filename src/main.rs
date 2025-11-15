@@ -4,7 +4,6 @@ use rustycalc::{evaluate_expression, repl::run_repl};
 
 #[derive(Parser)]
 struct Args {
-    /// Optional expression to evaluate non-interactively
     #[arg(short, long)]
     expr: Option<String>,
 }

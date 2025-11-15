@@ -104,3 +104,33 @@ fn invalid_assignment_syntax() {
     let r = ev.evaluate("1 = 2");
     assert!(r.is_err());
 }
+
+#[test]
+fn test_exponentiation() {
+    assert!(approx_eq(evaluate_expression("2 ^ 3").unwrap(), 8.0));
+    assert!(approx_eq(evaluate_expression("2 ^ 3 ^ 2").unwrap(), 512.0)); // right-associative
+}
+
+#[test]
+fn test_modulo() {
+    assert!(approx_eq(evaluate_expression("10 % 3").unwrap(), 1.0));
+    assert!(approx_eq(evaluate_expression("20 % 5").unwrap(), 0.0));
+}
+
+#[test]
+fn test_unary_operators() {
+    assert!(approx_eq(evaluate_expression("-5").unwrap(), -5.0));
+    assert!(approx_eq(evaluate_expression("+7").unwrap(), 7.0));
+    assert!(approx_eq(evaluate_expression("-(3 + 2)").unwrap(), -5.0));
+    assert!(approx_eq(evaluate_expression("-2 ^ 3").unwrap(), -8.0));
+}
+
+#[test]
+fn test_functions() {
+    assert!(approx_eq(evaluate_expression("sin(3.14159265 / 2)").unwrap(), 1.0));
+    assert!(approx_eq(evaluate_expression("cos(0)").unwrap(), 1.0));
+    assert!(approx_eq(evaluate_expression("sqrt(16)").unwrap(), 4.0));
+    assert!(approx_eq(evaluate_expression("ln(exp(2))").unwrap(), 2.0));
+    assert!(approx_eq(evaluate_expression("log(100)").unwrap(), 2.0));
+}
+
