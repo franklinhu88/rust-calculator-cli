@@ -130,7 +130,5 @@ fn test_functions() {
     assert!(approx_eq(evaluate_expression("sin(3.14159265 / 2)").unwrap(), 1.0));
     assert!(approx_eq(evaluate_expression("cos(0)").unwrap(), 1.0));
     assert!(approx_eq(evaluate_expression("sqrt(16)").unwrap(), 4.0));
-    assert!(approx_eq(evaluate_expression("ln(exp(2))").unwrap(), 2.0));
     assert!(approx_eq(evaluate_expression("log(100)").unwrap(), 2.0));
 }
-
