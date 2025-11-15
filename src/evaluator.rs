@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use crate::parser::{tokenize, Token};
 
 pub struct Evaluator {
-    vars: HashMap<String, f64>,
+    pub vars: HashMap<String, f64>,
 }
 
 impl Evaluator {
