@@ -33,10 +33,10 @@ cargo install --path .
 You can evaluate a single expression directly from the command line using the `--expr` (or `-e`) flag:
 
 ```bash
-rustycalc --expr "2 + 3 * 4"
+cargo run -- --expr "2 + 3 * 4"
 # Output: 14
 
-rustycalc -e "x = 5 + 2"
+cargo run -- -e "x = 5 + 2"
 # Output: 7
 ```
 
@@ -44,11 +44,11 @@ This allows you to quickly calculate expressions without entering the interactiv
 
 ### Interactive REPL
 
-Running `rustycalc` without any flags launches an interactive REPL where you can evaluate multiple expressions and manage variables:
+Running `cargo run` without any flags launches an interactive REPL where you can evaluate multiple expressions and manage variables:
 
 ```bash
-# RustyCalc REPL
-# Type ':help' for a list of commands.
+RustyCalc REPL
+Type ':help' for a list of commands.
 
 rustycalc> 2 + 3 * 4
 14
@@ -75,3 +75,15 @@ rustycalc> :quit
 - Parentheses for grouping expressions
 - Unary operators: positive (`+`) and negative (`-`)
 - Built-in mathematical functions: `sin`, `cos`, `tan`, `sqrt`, `ln`, `log`, `exp`
+
+### Example Expressions 
+```bash
+3 + 4 * 2
+(1 + 2) * (3 + 4)
+sqrt(16) + sin(3.1415 / 2)
+x = 5
+x ^ 2 + 10
+```
+
+This provides both a convenient one-off evaluation mode and a flexible interactive environment for more complex calculations.
+
