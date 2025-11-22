@@ -1,7 +1,7 @@
 // src/tests.rs
-use crate::parser::{tokenize, Token};
-use crate::evaluator::Evaluator;
 use crate::evaluate_expression;
+use crate::evaluator::Evaluator;
+use crate::parser::{tokenize, Token};
 
 const EPS: f64 = 1e-9;
 
@@ -17,7 +17,11 @@ fn tokenizer_numbers_and_ops() {
     assert!(matches!(toks[1], Token::Op('+')));
     assert!(matches!(toks[2], Token::Number(n) if approx_eq(n, 4.5)));
     // ensure identifiers are captured
-    assert!(matches!(toks.iter().any(|t| matches!(t, Token::Ident(s) if s == "x")), true));
+    assert!(matches!(
+        toks.iter()
+            .any(|t| matches!(t, Token::Ident(s) if s == "x")),
+        true
+    ));
 }
 
 #[test]
@@ -39,7 +43,10 @@ fn operator_precedence() {
 fn parentheses_affect_order() {
     assert!(approx_eq(evaluate_expression("(2 + 3) * 4").unwrap(), 20.0));
     // nested parentheses
-    assert!(approx_eq(evaluate_expression("((1 + 2) * (3 + 1))").unwrap(), 12.0));
+    assert!(approx_eq(
+        evaluate_expression("((1 + 2) * (3 + 1))").unwrap(),
+        12.0
+    ));
 }
 
 #[test]
@@ -127,7 +134,10 @@ fn test_unary_operators() {
 
 #[test]
 fn test_functions() {
-    assert!(approx_eq(evaluate_expression("sin(3.14159265 / 2)").unwrap(), 1.0));
+    assert!(approx_eq(
+        evaluate_expression("sin(3.14159265 / 2)").unwrap(),
+        1.0
+    ));
     assert!(approx_eq(evaluate_expression("cos(0)").unwrap(), 1.0));
     assert!(approx_eq(evaluate_expression("sqrt(16)").unwrap(), 4.0));
     assert!(approx_eq(evaluate_expression("log(100)").unwrap(), 2.0));
